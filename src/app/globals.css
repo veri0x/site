@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── shadcn token bridge ─────────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", monospace;
+}
+
+/* ── Veri0x custom tokens ────────────────────────────────────────────── */
+@theme {
+  /* Brand surfaces */
+  --color-surface: #0a0a0a;
+  --color-level-1: #111111;
+  --color-level-2: #1a1a1a;
+
+  /* Text scale */
+  --color-text: #ffffff;
+  --color-text-2: #b3b3b3;
+  --color-text-3: #888888;
+  --color-text-4: #666666;
+  --color-text-muted: #404040;
+
+  /* Brand accent */
+  --color-veri-accent: #4f6ef7;
+  --color-veri-accent-700: #3d5ce6;
+  --color-veri-accent-800: #2d4bd5;
+
+  /* Semantic */
+  --color-verified: #22c55e;
+  --color-verified-bg: #0d2016;
+  --color-verified-bd: #166534;
+
+  /* Type scale */
+  --font-size-display: clamp(2.5rem, 5.4vw, 3.5rem);
+  --font-size-h1: clamp(2rem, 4.2vw, 2.5rem);
+  --font-size-h2: clamp(1.5rem, 3vw, 1.75rem);
+  --font-size-h3: 1.25rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-label: 0.8125rem;
+}
+
+/* ── shadcn :root — dark-first (Veri0x palette) ──────────────────────── */
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #4f6ef7;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #b3b3b3;
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --accent: #4f6ef7;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #4f6ef7;
+  --radius: 0.5rem;
+}
+
+/* ── Base styles ─────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface text-text antialiased;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  strong,
+  b {
+    font-weight: 500;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: #4f6ef7;
+    color: #fff;
+  }
+}
+
+/* ── Utility classes ─────────────────────────────────────────────────── */
+@layer utilities {
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-label);
+    color: #4f6ef7;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-label::before {
+    content: "// ";
+    color: #666666;
+  }
+
+  .text-display {
+    font-size: var(--font-size-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .text-h1 {
+    font-size: var(--font-size-h1);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .text-h2 {
+    font-size: var(--font-size-h2);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .text-h3 {
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .text-body-lg {
+    font-size: var(--font-size-body-lg);
+    line-height: 1.7;
+  }
+
+  .text-body {
+    font-size: var(--font-size-body);
+    line-height: 1.7;
+  }
+
+  .text-body-sm {
+    font-size: var(--font-size-body-sm);
+    line-height: 1.6;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 24px rgba(79, 110, 247, 0.25);
+  }
+
+  .border-soft {
+    border-color: #1a1a1a;
+  }
+}
